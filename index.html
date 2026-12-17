@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ko">
 <head>
@@ -9,373 +8,876 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+
 <style>
-:root {
-  --ink:#202b39;--navy:#1e3045;--muted:#777c80;
-  --paper:#f4f1e9;--white:#fffefa;--line:#dcd6c9;
-  --gold:#a88955;--gold-light:#d4c19b;
+:root{
+  --ink:#202b39;
+  --navy:#1e3045;
+  --muted:#777c80;
+  --paper:#f4f1e9;
+  --white:#fffefa;
+  --line:#dcd6c9;
+  --gold:#a88955;
+  --gold-light:#d4c19b;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans","Noto Serif KR",sans-serif}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"DM Sans","Noto Serif KR",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
 .topline{height:4px;background:var(--navy)}
-header{min-height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(28px,calc((100% - 1240px)/2));background:rgba(250,248,242,.82)}
-.brand{font:26px "DM Serif Display",Georgia,serif;color:var(--navy)}
-.brand em{color:var(--gold)}
-.header-right{font-size:10px;letter-spacing:2px;color:#85837d}
-main{max-width:1240px;margin:auto;padding:76px 36px 90px}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end;padding-bottom:58px;border-bottom:1px solid var(--line)}
-.kicker,.section-label{font-size:10px;letter-spacing:2.7px;color:var(--gold);font-weight:700;margin-bottom:25px}
-h1{font:normal clamp(45px,6vw,76px)/1.03 "DM Serif Display",serif;color:var(--navy);margin:0}
+header{
+  min-height:82px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(28px,calc((100% - 1240px)/2));
+  background:rgba(250,248,242,.82);
+}
+.brand{font:26px "DM Serif Display",Georgia,serif;letter-spacing:-.4px;color:var(--navy)}
+.brand em{font-style:italic;color:var(--gold)}
+.header-right{font-size:10px;letter-spacing:2px;color:#85837d;text-transform:uppercase}
+main{max-width:1240px;margin:0 auto;padding:76px 36px 90px}
+.hero{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:64px;
+  align-items:end;padding:0 0 58px;border-bottom:1px solid var(--line);
+}
+.kicker{font-size:10px;letter-spacing:2.7px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:25px}
+h1{font:normal clamp(45px,6vw,76px)/1.03 "DM Serif Display","Noto Serif KR",serif;letter-spacing:-1.8px;color:var(--navy);margin:0}
 h1 span{font-style:italic;color:var(--gold)}
 .hero-copy{padding:0 0 7px 12px;max-width:420px}
-.hero-copy p{font:16px/1.9 "Noto Serif KR",serif;color:#62676b}
-.hero-meta{font-size:10px;letter-spacing:1.5px;color:#8c8981}
+.hero-copy p{font:16px/1.9 "Noto Serif KR",serif;color:#62676b;margin:0 0 22px}
+.hero-meta{display:flex;gap:18px;align-items:center;color:#8c8981;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}
+.hero-meta:before{content:"";width:34px;height:1px;background:var(--gold)}
 .workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding-top:48px}
-.section-head,.field-top,.below-field,.result-head,.compare-head,.seg-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.section-head{margin-bottom:17px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.section-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700}
 .section-index{font:italic 15px "DM Serif Display",serif;color:#aaa18f}
 .panel{background:var(--white);border:1px solid var(--line);box-shadow:0 18px 50px rgba(45,42,33,.045)}
-.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 26px;gap:28px;flex-wrap:wrap}
-.tab{border:0;background:none;cursor:pointer;padding:20px 1px 17px;color:#92918b;font-size:12px}
-.tab.active{color:var(--navy);border-bottom:2px solid var(--gold)}
-.form-area{padding:29px 30px}
-label{font-size:12px;font-weight:700;color:var(--navy)}
-.field-note,.field-note{font-size:10px;color:#a09b91}
-textarea{display:block;width:100%;min-height:260px;resize:vertical;background:#fffefa;border:1px solid #e4dfd5;padding:19px 20px;color:var(--ink);font:14px/1.85 "Noto Serif KR",sans-serif;outline:none}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 26px;gap:28px}
+.tab{
+  appearance:none;border:0;background:none;cursor:pointer;padding:20px 1px 17px;
+  color:#92918b;font:500 12px "DM Sans",sans-serif;letter-spacing:.3px;position:relative;
+}
+.tab.active{color:var(--navy)}
+.tab.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold)}
+.form-area{padding:29px 30px 30px}
+.field-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+label{font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.2px}
+.field-note{font-size:10px;color:#a09b91;letter-spacing:.4px}
+textarea{
+  display:block;width:100%;min-height:260px;resize:vertical;background:#fffefa;
+  border:1px solid #e4dfd5;padding:19px 20px;color:var(--ink);
+  font:14px/1.85 "DM Sans","Noto Serif KR",sans-serif;outline:none;transition:border .2s;
+}
 textarea:focus{border-color:#b49b70}
-.below-field{margin-top:11px;font-size:10px;color:#9a978f}
+textarea::placeholder{color:#b5b1a8}
+.below-field{display:flex;justify-content:space-between;align-items:center;margin-top:11px;font-size:10px;color:#9a978f}
+.counter{font-variant-numeric:tabular-nums;letter-spacing:.4px}
 .action-row{display:flex;align-items:center;justify-content:space-between;margin-top:27px;gap:16px}
 .helper{font-size:10px;line-height:1.6;color:#99958c}
-.primary{border:0;background:var(--navy);color:white;padding:15px 23px;min-width:176px;cursor:pointer;font:600 11px "DM Sans",sans-serif;letter-spacing:1px}
+.primary{
+  border:0;background:var(--navy);color:#fffefa;padding:15px 23px;min-width:176px;
+  cursor:pointer;font:600 11px "DM Sans",sans-serif;letter-spacing:1px;
+  display:flex;align-items:center;justify-content:center;gap:18px;transition:background .2s;
+}
 .primary:hover{background:#314a65}
-.primary:disabled,.secondary:disabled{opacity:.5;cursor:wait}
-.secondary{border:1px solid var(--line);background:transparent;color:var(--navy);padding:11px 16px;cursor:pointer;font-size:10px;font-weight:600}
-.secondary:hover{border-color:var(--gold);background:#faf8f2}
-.status{white-space:pre-wrap;font-size:11px;line-height:1.7;color:#777c80;margin-top:17px}
+.primary:disabled{opacity:.55;cursor:wait}
+.arrow{font-size:16px;color:var(--gold-light);line-height:10px}
+.status{white-space:pre-wrap;font-size:11px;line-height:1.7;color:#777c80;margin-top:17px;min-height:0}
 .result{display:none;margin-top:38px;border-top:1px solid var(--line);padding-top:27px}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}
 .result-title{font:25px "DM Serif Display",serif;color:var(--navy)}
-.result-tag{font-size:9px;letter-spacing:1.5px;color:var(--gold)}
+.result-tag{font-size:9px;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .compare-panel{min-width:0;border:1px solid var(--line);background:#fffefa}
-.compare-head{padding:15px 17px;border-bottom:1px solid var(--line);background:#f7f5ef}
+.compare-head{display:flex;justify-content:space-between;align-items:center;padding:15px 17px;border-bottom:1px solid var(--line);background:#f7f5ef}
 .compare-heading{font-size:10px;font-weight:700;letter-spacing:1.4px;color:var(--navy)}
-.original-content{min-height:180px;max-height:500px;overflow:auto;padding:20px;font:13px/2 "Noto Serif KR",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;color:#4a5158}
-.translation-content{width:100%;min-height:180px;max-height:500px;border:0;resize:vertical;outline:none;padding:20px;background:#fffefa;font:14px/2 "Noto Serif KR",serif;color:#303b47}
+.compare-sub{font-size:9px;color:#a09b91}
+.original-content{
+  min-height:300px;max-height:650px;overflow:auto;padding:20px;
+  font:13px/2 "DM Sans","Noto Serif KR",sans-serif;
+  white-space:pre-wrap;overflow-wrap:anywhere;color:#4a5158;
+}
+.translation-content{
+  width:100%;min-height:300px;max-height:650px;border:0;resize:vertical;outline:none;
+  padding:20px;background:#fffefa;font:14px/2 "Noto Serif KR",serif;
+  color:#303b47;white-space:pre-wrap;overflow-wrap:anywhere;
+}
 .translation-content:focus{background:#fffdf7;box-shadow:inset 0 0 0 1px #c5b18b}
-.result-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.editor-note{padding:10px 16px;border-top:1px solid #eee9df;color:#99958c;font-size:9px;letter-spacing:.2px}
+.result-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:15px}
+.secondary{border:1px solid var(--line);background:transparent;color:var(--navy);padding:11px 16px;cursor:pointer;font:600 10px "DM Sans",sans-serif;letter-spacing:.5px}
+.secondary:hover{border-color:var(--gold);background:#faf8f2}
+.side{padding-top:2px}
+.side-block{padding:0 0 25px;margin-bottom:25px;border-bottom:1px solid var(--line)}
+.side-number{font:italic 28px "DM Serif Display",serif;color:#b7a47e;margin-bottom:10px}
+.side-title{font:18px "DM Serif Display","Noto Serif KR",serif;color:var(--navy);margin-bottom:8px}
+.side-text{font:11px/1.8 "Noto Serif KR",serif;color:#85847e}
+.side-caption{font-size:9px;letter-spacing:1.7px;text-transform:uppercase;color:#aaa397;margin-bottom:13px}
+.steps{display:grid;gap:12px}
+.step{display:flex;gap:11px;align-items:flex-start;font-size:10px;line-height:1.6;color:#777c80}
+.step b{font:italic 14px "DM Serif Display",serif;color:var(--gold);min-width:15px}
+.disclaimer{margin-top:26px;padding:18px 20px;background:#eeebe3;border-left:2px solid #c5b18b;font:10px/1.8 "Noto Serif KR",serif;color:#77776f}
+.placeholder{padding:50px 30px;text-align:center;font:13px/1.9 "Noto Serif KR",serif;color:#89877f}
+footer{
+  border-top:1px solid var(--line);padding:23px max(28px,calc((100% - 1240px)/2));
+  display:flex;justify-content:space-between;color:#a09b91;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;
+}
+[hidden]{display:none!important}
+@media(max-width:850px){
+  .hero{grid-template-columns:1fr;gap:25px}.hero-copy{padding:0;max-width:600px}
+  .workspace{grid-template-columns:1fr;gap:36px}
+  .side{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .side-block{margin:0}.disclaimer{grid-column:1/-1}
+}
+@media(max-width:600px){
+  header{height:68px;padding:0 20px}.header-right{font-size:8px;letter-spacing:1px}
+  main{padding:48px 18px 60px}.hero{padding-bottom:37px}h1{font-size:48px}
+  .hero-copy p{font-size:14px}.workspace{padding-top:32px}
+  .tabs{padding:0 17px;gap:19px}.tab{font-size:10px}
+  .form-area{padding:22px 17px}.side{grid-template-columns:1fr}
+  textarea{min-height:220px}.action-row{align-items:flex-start;flex-direction:column}
+  .primary{width:100%}.compare-grid{grid-template-columns:1fr}
+  .original-content,.translation-content{min-height:220px;max-height:450px}
+  .result-head{align-items:flex-start;flex-direction:column}
+  .result-actions{flex-wrap:wrap}footer{padding:20px;gap:12px;flex-wrap:wrap}
+}
+/* 입력 방식 확장 / 구간별 검증 */
+.url-row{display:flex;gap:10px}
+.url-row input{flex:1;min-width:0;border:1px solid #e4dfd5;background:#fffefa;padding:15px 16px;font:14px "DM Sans",sans-serif;color:var(--ink);outline:none}
+.url-row input:focus{border-color:#b49b70}
+.url-row .primary{min-width:140px}
+.pick{display:inline-flex;align-items:center;gap:14px;border:1px dashed #c5b18b;background:#faf8f2;padding:34px 24px;width:100%;justify-content:center;cursor:pointer;font:500 13px "Noto Serif KR",serif;color:var(--navy);text-align:center}
+.pick:hover{background:#f5f1e6}
+.pick input{display:none}
+.hint{font:11px/1.8 "Noto Serif KR",serif;color:#85847e;margin:14px 0 0}
 .seg{border-top:1px solid var(--line);padding:22px 0}
-.seg-head{justify-content:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.seg-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
 .seg-no{font:italic 15px "DM Serif Display",serif;color:#aaa18f}
-.badge{font-size:10px;font-weight:700;padding:4px 9px;border:1px solid var(--line);color:#85847e;background:#f7f5ef}
+.seg-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:700;letter-spacing:.5px;padding:4px 9px;border:1px solid var(--line);color:#85847e;background:#f7f5ef}
 .badge.ok{color:#3f6b4f;border-color:#b9d1bf;background:#eef5ef}
 .badge.warn{color:#8a6a2c;border-color:#e0cf9f;background:#faf4e2}
 .badge.bad,.badge.err{color:#9a3b3b;border-color:#e3bcbc;background:#fbefef}
-.seg-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.seg .compare-panel{display:flex}
+.seg .original-content,.seg .translation-content{flex:1;min-height:160px;max-height:420px}
 .seg-report{margin-top:12px;border:1px solid var(--line);background:#fbfaf5;padding:6px 18px}
 .rep-sec{padding:12px 0;border-bottom:1px solid #eee9df}
 .rep-sec:last-child{border:0}
 .rep-title{font-size:10px;letter-spacing:1.5px;font-weight:700;color:var(--gold);margin-bottom:6px}
 .rep-body{font:13px/1.9 "Noto Serif KR",serif;color:#4a5158;white-space:pre-wrap;overflow-wrap:anywhere}
 .only-issues .seg[data-v="ok"]{display:none}
-.side-block{padding-bottom:25px;margin-bottom:25px;border-bottom:1px solid var(--line)}
-.side-number{font:italic 28px "DM Serif Display",serif;color:#b7a47e;margin-bottom:10px}
-.side-title{font:18px "DM Serif Display",serif;color:var(--navy);margin-bottom:8px}
-.side-text{font:11px/1.8 "Noto Serif KR",serif;color:#85847e}
-.side-caption{font-size:9px;letter-spacing:1.7px;color:#aaa397;margin-bottom:13px}
-.steps{display:grid;gap:12px}
-.step{display:flex;gap:11px;font-size:10px;line-height:1.6;color:#777c80}
-.step b{font:italic 14px "DM Serif Display",serif;color:var(--gold)}
-.disclaimer{margin-top:26px;padding:18px 20px;background:#eeebe3;border-left:2px solid #c5b18b;font:10px/1.8 "Noto Serif KR",serif;color:#77776f}
-.url-row{display:flex;gap:10px}
-.url-row input{flex:1;min-width:0;border:1px solid #e4dfd5;background:#fffefa;padding:15px}
-.pick{display:flex;align-items:center;justify-content:center;border:1px dashed #c5b18b;background:#faf8f2;padding:34px 24px;cursor:pointer}
-.pick input{display:none}
-.hint{font:11px/1.8 "Noto Serif KR",serif;color:#85847e}
-[hidden]{display:none!important}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px}.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:24px}}
-@media(max-width:600px){header{padding:0 20px}.header-right{font-size:8px}main{padding:48px 18px 60px}.hero{padding-bottom:37px}.workspace{padding-top:32px}.form-area{padding:22px 17px}.tabs{padding:0 17px;gap:15px}.action-row{align-items:stretch;flex-direction:column}.primary{width:100%}.compare-grid{grid-template-columns:1fr}.side{grid-template-columns:1fr}.url-row{flex-direction:column}.result-head{align-items:flex-start;flex-direction:column}}
+.verify-note{margin:0 0 16px;text-align:right}
+.seg-actions button{white-space:nowrap}
+.seg-report[hidden]{display:none}
+.secondary:disabled,.primary:disabled{opacity:.5;cursor:wait}
+@media(max-width:600px){.url-row{flex-direction:column}.seg-actions{margin-left:0}}
 </style>
 </head>
+
 <body>
 <div class="topline"></div>
 <header>
   <div class="brand">Research, <em>Refined.</em></div>
-  <div class="header-right">ACADEMIC TRANSLATION / 01</div>
+  <div class="header-right">Academic Translation _ JW PARK &nbsp; / &nbsp; 01</div>
 </header>
-<main>
-<section class="hero">
-  <div><div class="kicker">Precision in every paragraph</div><h1>Research deserves<br><span>to be understood.</span></h1></div>
-  <div class="hero-copy"><p>학술 텍스트의 의미와 맥락을 섬세하게 읽고, 전문 용어의 일관성을 고려해 번역합니다. 연구를 더 깊이 이해하기 위한 정밀한 번역 환경을 제공합니다.</p><div class="hero-meta">A considered approach to academic translation</div></div>
-</section>
-<section class="workspace">
-<div>
-  <div class="section-head"><div class="section-label">Translation workspace</div><div class="section-index">01 / Input</div></div>
-  <div class="panel">
-    <div class="tabs">
-      <button class="tab active" data-tab="paste">원문 붙여넣기</button>
-      <button class="tab" data-tab="url">논문 URL</button>
-      <button class="tab" data-tab="pdf">PDF 업로드</button>
-      <button class="tab" data-tab="image">사진(OCR)</button>
-    </div>
-    <div id="paste-pane" class="form-area">
-      <div class="field-top"><label for="source-text">SOURCE TEXT / 영문 원문</label><span class="field-note">ENGLISH → KOREAN</span></div>
-      <textarea id="source-text" maxlength="100000" placeholder="번역할 영문 논문 원문을 이곳에 붙여넣으세요."></textarea>
-      <div class="below-field"><span>문단 구분을 유지한 채 입력해 주세요.</span><span id="counter">0 / 100,000</span></div>
-      <div class="action-row"><span class="helper">긴 원문은 작은 구간으로 나누어 순차 처리합니다.</span><button class="primary" id="translate-btn">번역 시작 ↗</button></div>
-      <div class="status" id="status" role="status" aria-live="polite"></div>
-      <section class="result" id="result">
-        <div class="result-head"><div class="result-title">Translation Review</div><div class="result-tag">ORIGINAL / KOREAN DRAFT</div></div>
-        <div class="result-actions">
-          <button class="secondary" id="filter-btn">수정 필요 구간만 보기</button>
-          <button class="secondary" id="copy-btn">번역문 복사</button>
-          <button class="secondary" id="verify-all-btn">전체 다시 검증</button>
-        </div>
-        <div class="helper" id="review-summary">번역 후 AI가 자동으로 원문과 대조합니다.</div>
-        <div id="segments"></div>
-      </section>
-    </div>
-    <div id="url-pane" class="form-area" hidden>
-      <div class="field-top"><label for="url-input">PAPER URL / DOI</label></div>
-      <div class="url-row"><input id="url-input" placeholder="https://… 또는 DOI"><button class="primary" id="url-btn">불러오기 ↗</button></div>
-      <p class="hint">HTML 논문 페이지에서 본문을 가져옵니다. 접근 제한 사이트는 직접 붙여넣기 또는 PDF 업로드를 이용해 주세요.</p>
-      <div class="status" id="url-status"></div>
-    </div>
-    <div id="pdf-pane" class="form-area" hidden>
-      <label class="pick">PDF 파일 선택 <input id="pdf-input" type="file" accept="application/pdf,.pdf"></label>
-      <p class="hint">PDF 텍스트는 브라우저에서 추출합니다. 스캔 PDF는 사진 OCR을 이용해 주세요.</p><div class="status" id="pdf-status"></div>
-    </div>
-    <div id="image-pane" class="form-area" hidden>
-      <label class="pick">사진·캡처 이미지 선택 <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
-      <p class="hint">이미지에서 영어 텍스트를 인식합니다. 인식 결과를 확인한 뒤 번역해 주세요.</p><div class="status" id="image-status"></div>
-    </div>
-  </div>
-  <div class="disclaimer">번역 결과는 연구자의 이해와 검토를 돕기 위한 초안입니다. 전문 용어, 인용문, 표와 참고문헌은 원문과 대조해 확인해 주세요. AI 검증은 정확성을 보증하지 않습니다.</div>
-</div>
-<aside class="side">
-  <div class="side-block"><div class="side-number">01.</div><div class="side-title">Context matters.</div><div class="side-text">학술적 문맥과 문장 사이의 논리적 관계를 고려합니다.</div></div>
-  <div class="side-block"><div class="side-number">02.</div><div class="side-title">Terminology, refined.</div><div class="side-text">전문 용어와 개념적 일관성을 중요하게 다룹니다.</div></div>
-  <div class="side-block"><div class="side-caption">How it works</div><div class="steps"><div class="step"><b>1</b><span>원문 입력 또는 파일 불러오기</span></div><div class="step"><b>2</b><span>문맥 단위 번역</span></div><div class="step"><b>3</b><span>AI 자동 검증</span></div><div class="step"><b>4</b><span>오류 구간 선택 수정 및 재검증</span></div></div></div>
-</aside>
-</section>
-</main>
-<script>
-const API="https://academic-translator-api.pjw20113.workers.dev";
-const MAX_CHARS=100000;
-const TARGET_CHUNK=2600;
-const $=id=>document.getElementById(id);
-const input=$("source-text"),statusBox=$("status"),resultBox=$("result");
-const segBox=$("segments"),translateBtn=$("translate-btn");
-const verifyAllBtn=$("verify-all-btn"),filterBtn=$("filter-btn");
-let segs=[],busy=false;
 
-async function api(path,data){
-  const res=await fetch(API+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
-  let json;
-  try{json=await res.json()}catch{throw new Error("서버 응답을 읽지 못했습니다.")}
-  if(!res.ok)throw new Error(json.error||`요청 실패 (${res.status})`);
-  return json;
+<main>
+  <section class="hero">
+    <div>
+      <div class="kicker">Precision in every paragraph</div>
+      <h1>Research deserves<br><span>to be understood.</span></h1>
+    </div>
+    <div class="hero-copy">
+      <p>학술 텍스트의 의미와 맥락을 섬세하게 읽고, 전문 용어의 일관성을 고려해 번역합니다. 연구를 더 깊이 이해하기 위한 정밀한 번역 환경을 제공합니다.</p>
+      <div class="hero-meta">A considered approach to academic translation</div>
+    </div>
+  </section>
+
+  <section class="workspace">
+    <div>
+      <div class="section-head">
+        <div class="section-label">Translation workspace</div>
+        <div class="section-index">01 / Input</div>
+      </div>
+
+      <div class="panel">
+        <div class="tabs">
+          <button class="tab active" type="button" data-tab="paste">원문 붙여넣기</button>
+          <button class="tab" type="button" data-tab="url">논문 URL</button>
+          <button class="tab" type="button" data-tab="pdf">PDF 업로드</button>
+          <button class="tab" type="button" data-tab="image">사진(OCR)</button>
+        </div>
+
+        <div id="paste-pane" class="form-area">
+          <div class="field-top">
+            <label for="source-text">SOURCE TEXT / 영문 원문</label>
+            <span class="field-note">ENGLISH → KOREAN</span>
+          </div>
+          <textarea id="source-text" maxlength="100000" placeholder="번역할 영문 논문 원문을 이곳에 붙여넣으세요.&#10;&#10;초록부터 본문까지, 최대 100,000자까지 입력할 수 있습니다."></textarea>
+          <div class="below-field">
+            <span>문단 구분을 유지한 채 입력해 주세요.</span>
+            <span class="counter" id="counter">0 / 100,000</span>
+          </div>
+          <div class="action-row">
+            <span class="helper">긴 원문은 작은 구간으로 나누어 순차 처리합니다.</span>
+            <button class="primary" id="translate-btn" type="button">번역 시작 <span class="arrow">↗</span></button>
+          </div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+
+          <section class="result" id="result">
+            <div class="result-head">
+              <div class="result-title">Translation Review</div>
+              <div class="result-tag">Original / Korean Draft</div>
+            </div>
+            <div class="result-actions" style="margin:0 0 8px">
+              <button class="secondary" id="filter-btn" type="button">수정 필요 구간만 보기</button>
+              <button class="secondary" id="copy-btn" type="button">번역문 복사</button>
+            </div>
+            <div class="helper verify-note">번역이 끝나면 AI가 각 구간을 원문과 자동 대조합니다. 오류가 발견된 구간에서 'AI가 올바르게 수정'을 눌러 주세요.</div>
+            <div id="segments"></div>
+          </section>
+        </div>
+
+        <div id="url-pane" class="form-area" hidden>
+          <div class="field-top">
+            <label for="url-input">PAPER URL / DOI</label>
+            <span class="field-note">WEB → TEXT</span>
+          </div>
+          <div class="url-row">
+            <input id="url-input" type="text" inputmode="url" placeholder="https://… 또는 10.1037/…">
+            <button class="primary" id="url-btn" type="button">불러오기 <span class="arrow">↗</span></button>
+          </div>
+          <p class="hint">논문 페이지의 본문(HTML)을 가져옵니다. 로그인·유료 결제가 필요한 사이트나 PDF 링크는 불러올 수 없으며, 그 경우 PDF 업로드를 이용해 주세요. 메뉴·참고문헌이 섞일 수 있으니 불러온 뒤 확인해 주세요.</p>
+          <div class="status" id="url-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div id="pdf-pane" class="form-area" hidden>
+          <label class="pick">
+            <input id="pdf-input" type="file" accept="application/pdf,.pdf">
+            <span>PDF 파일 선택 <span class="arrow" style="color:var(--gold)">↗</span></span>
+          </label>
+          <p class="hint">PDF 안의 텍스트를 이 브라우저에서 직접 추출하며, 파일은 서버로 전송되지 않습니다. 2단 편집 논문은 줄 순서가 섞일 수 있으니 번역 전에 원문을 확인해 주세요. 스캔 PDF는 '사진(OCR)' 탭을 이용해 주세요.</p>
+          <div class="status" id="pdf-status" role="status" aria-live="polite"></div>
+        </div>
+
+        <div id="image-pane" class="form-area" hidden>
+          <label class="pick">
+            <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+            <span>사진·캡처 이미지 선택 (여러 장 가능) <span class="arrow" style="color:var(--gold)">↗</span></span>
+          </label>
+          <p class="hint">영어 인쇄물 사진이나 스크린샷에서 글자를 인식(OCR)합니다. 이미지는 서버로 전송되지 않고 이 브라우저에서 처리됩니다. 선택한 순서대로 이어 붙이며, 수식·표·각주는 오인식되기 쉬우니 번역 전에 반드시 확인해 주세요. 처음 사용할 때는 언어 데이터를 내려받느라 시간이 걸립니다. (JPG·PNG·WebP 지원)</p>
+          <div class="status" id="image-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="disclaimer">
+        번역 결과는 연구자의 이해와 검토를 돕기 위한 초안입니다.
+        전문 용어, 인용문, 표와 참고문헌은 원문과 대조해 확인해 주세요.
+        긴 문서는 처리 시간과 AI 사용량이 증가할 수 있습니다.
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="side-block">
+        <div class="side-number">01.</div>
+        <div class="side-title">Context matters.</div>
+        <div class="side-text">단어를 옮기는 데 그치지 않고, 학술적 문맥과 문장 사이의 논리적 관계를 고려합니다.</div>
+      </div>
+      <div class="side-block">
+        <div class="side-number">02.</div>
+        <div class="side-title">Terminology, refined.</div>
+        <div class="side-text">심리학·상담학을 비롯한 학술 분야의 전문 용어와 개념적 일관성을 중요하게 다룹니다.</div>
+      </div>
+      <div class="side-block">
+        <div class="side-caption">How it works</div>
+        <div class="steps">
+          <div class="step"><b>1</b><span>원문을 입력하거나 PDF·URL·사진으로 불러옵니다.</span></div>
+          <div class="step"><b>2</b><span>문맥 단위로 나누어 순차 번역합니다.</span></div>
+          <div class="step"><b>3</b><span>번역 후 AI가 자동으로 원문과 대조합니다.</span></div>
+          <div class="step"><b>4</b><span>오류가 발견되면 AI가 해당 구간을 수정하고 다시 검증합니다.</span></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer>
+  <span>Research, Refined.</span>
+  <span>Academic Translation _ JW PARK · 2026</span>
+</footer>
+
+<script>
+const API_BASE = "https://academic-translator-api.pjw20113.workers.dev";
+const MAX_CHARS = 100000;
+const TARGET_CHUNK = 2600;
+const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+
+const $ = id => document.getElementById(id);
+const input = $("source-text");
+const counter = $("counter");
+const button = $("translate-btn");
+const statusBox = $("status");
+const resultBox = $("result");
+const segBox = $("segments");
+const copyButton = $("copy-btn");
+const filterBtn = $("filter-btn");
+
+let segs = [];
+
+/* 공통 도우미 */
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
 }
-function setBusy(v){busy=v;translateBtn.disabled=v;verifyAllBtn.disabled=v}
-function makeChunks(text,limit=TARGET_CHUNK){
-  const paragraphs=text.match(/[^\n]*(?:\n+|$)/g).filter(Boolean);
-  const chunks=[];let current="";
-  for(const p of paragraphs){
-    let rest=p;
-    while(rest.length>limit){
-      let cut=rest.lastIndexOf(" ",limit);
-      if(cut<limit*.55)cut=limit;
-      const part=rest.slice(0,cut);
-      if(current)chunks.push(current);
-      chunks.push(part);current="";
-      rest=rest.slice(cut);
+
+async function api(path, payload) {
+  const response = await fetch(API_BASE + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || data.message || "서버 오류 " + response.status);
+  return data;
+}
+
+const scriptCache = {};
+function loadScript(src) {
+  if (!scriptCache[src]) {
+    scriptCache[src] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("필요한 라이브러리를 불러오지 못했습니다. 네트워크를 확인해 주세요."));
+      document.head.appendChild(s);
+    });
+  }
+  return scriptCache[src];
+}
+
+function setBusy(busy) {
+  document.querySelectorAll("#translate-btn, #url-btn, .seg button").forEach(b => {
+    b.disabled = busy;
+  });
+}
+
+input.addEventListener("input", () => {
+  counter.textContent = `${input.value.length.toLocaleString()} / ${MAX_CHARS.toLocaleString()}`;
+});
+
+/* 입력 방식 탭 전환 */
+const PANES = ["paste", "url", "pdf", "image"];
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
+    PANES.forEach(name => { $(`${name}-pane`).hidden = name !== tab.dataset.tab; });
+  });
+});
+
+function loadSource(text, note) {
+  const clipped = text.length > MAX_CHARS;
+  input.value = text.slice(0, MAX_CHARS);
+  input.dispatchEvent(new Event("input"));
+  document.querySelector('.tab[data-tab="paste"]').click();
+  statusBox.textContent = note +
+    (clipped ? "\n100,000자를 넘는 부분은 잘렸습니다." : "") +
+    "\n내용을 확인·수정한 뒤 '번역 시작'을 눌러 주세요.";
+  input.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* 원문 구간 분할 */
+function splitLongPiece(piece, limit) {
+  const output = [];
+  let rest = piece;
+  while (rest.length > limit) {
+    let cut = rest.lastIndexOf(" ", limit);
+    if (cut < Math.floor(limit * 0.55)) cut = limit;
+    output.push(rest.slice(0, cut));
+    rest = rest.slice(cut);
+  }
+  if (rest) output.push(rest);
+  return output;
+}
+
+function makeChunks(text, limit = TARGET_CHUNK) {
+  const paragraphs = text.match(/[^\n]*(?:\n+|$)/g).filter(Boolean);
+  const chunks = [];
+  let current = "";
+  for (const paragraph of paragraphs) {
+    const pieces = paragraph.length > limit ? splitLongPiece(paragraph, limit) : [paragraph];
+    for (const piece of pieces) {
+      if (current.length && current.length + piece.length > limit) {
+        chunks.push(current);
+        current = "";
+      }
+      current += piece;
     }
-    if(current.length+rest.length>limit){chunks.push(current);current=""}
-    current+=rest;
   }
-  if(current)chunks.push(current);
-  return chunks.filter(x=>x.trim());
+  if (current) chunks.push(current);
+  return chunks.length ? chunks : [text];
 }
-function el(tag,cls,text){
-  const n=document.createElement(tag);
-  if(cls)n.className=cls;
-  if(text!==undefined)n.textContent=text;
-  return n;
-}
-function setVerdict(s,v,label){
-  s.verdict=v;s.root.dataset.v=v;
-  s.badge.className="badge "+v;
-  s.badge.textContent=label||({ok:"검증 통과",warn:"수정 권장",bad:"오류 발견",unk:"검증 중",err:"검증 실패"}[v]);
-}
-function parseVerdict(report){
-  const match=report.match(/\[종합 판정\]\s*([^\n]+)/);
-  const line=match?.[1]||"";
-  if(line.includes("상당"))return "bad";
-  if(line.includes("일부"))return "warn";
-  if(line.includes("양호"))return "ok";
-  return "warn";
-}
-const SECTIONS=["종합 판정","잘 번역된 부분","수정이 필요한 부분","전문 용어 검토","최종 의견"];
-function renderReport(box,report){
-  box.replaceChildren();
-  const parts=report.split(new RegExp(`\\[(${SECTIONS.join("|")})\\]`));
-  let found=false;
-  for(let i=1;i<parts.length;i+=2){
-    const title=parts[i],body=(parts[i+1]||"").trim();
-    if(!body)continue;
-    found=true;
-    const sec=el("div","rep-sec");
-    sec.append(el("div","rep-title",title),el("div","rep-body",body));
-    box.append(sec);
+
+/* 번역 및 자동 검증 */
+button.addEventListener("click", async () => {
+  const source = input.value.trim();
+  if (!source) {
+    statusBox.textContent = "먼저 번역할 원문을 입력해 주세요.";
+    return;
   }
-  if(!found)box.append(el("div","rep-body",report));
+  if (source.length > MAX_CHARS) {
+    statusBox.textContent = "입력 가능한 최대 글자 수는 100,000자입니다.";
+    return;
+  }
+
+  const chunks = makeChunks(source).map(c => c.trim()).filter(Boolean);
+  const results = [];
+  setBusy(true);
+  resultBox.style.display = "none";
+  statusBox.textContent = `번역을 준비하고 있습니다. 총 ${chunks.length}개 구간입니다.`;
+
+  try {
+    for (let i = 0; i < chunks.length; i++) {
+      statusBox.textContent = `번역 중… ${i + 1} / ${chunks.length} 구간`;
+      try {
+        const data = await api("/translate", { text: chunks[i] });
+        if (!data.translation) throw new Error("번역 결과를 받지 못했습니다.");
+        results.push({ orig: chunks[i], trans: data.translation });
+      } catch (e) {
+        throw new Error(`${i + 1}번째 구간에서 중단: ${e.message}`);
+      }
+    }
+
+    renderSegments(results);
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    let failed = 0;
+    for (let i = 0; i < segs.length; i++) {
+      statusBox.textContent = `번역 완료 · 자동 검증 중… ${i + 1} / ${segs.length} 구간`;
+      try {
+        await verifySeg(segs[i]);
+      } catch (e) {
+        failed++;
+        failSeg(segs[i], e);
+      }
+    }
+
+    const count = v => segs.filter(s => s.verdict === v).length;
+    statusBox.textContent =
+      `번역 및 자동 검증 완료 · 양호 ${count("ok")} · 수정 권장 ${count("warn")} · 오류 발견 ${count("bad")}` +
+      (failed ? ` · 검증 실패 ${failed}` : "") +
+      (count("warn") + count("bad") > 0
+        ? "\n문제가 표시된 구간에서 'AI가 올바르게 수정'을 눌러 주세요."
+        : "\n모든 구간을 확인했습니다. 최종 사용 전 원문과 번역문을 함께 검토해 주세요.");
+  } catch (error) {
+    statusBox.textContent = `번역을 완료하지 못했습니다.\n${error.message}\n잠시 후 다시 시도해 주세요.`;
+  } finally {
+    setBusy(false);
+  }
+});
+
+/* 구간별 대조 화면 */
+function renderSegments(items) {
+  segBox.innerHTML = "";
+  segBox.classList.remove("only-issues");
+  filterBtn.textContent = "수정 필요 구간만 보기";
+  segs = items.map((it, i) => buildSeg(i, items.length, it));
+  segs.forEach(s => segBox.appendChild(s.root));
 }
-function reportHint(report){
-  const match=report.match(/\[수정이 필요한 부분\]([\s\S]*?)(?=\n\[전문 용어 검토\]|\n\[최종 의견\]|$)/);
-  return (match?.[1]||report).trim().slice(0,3000);
-}
-async function verifySeg(s){
-  const trans=s.t.value.trim();
-  if(!trans)throw new Error("번역문이 비어 있습니다.");
-  setVerdict(s,"unk","검증 중…");
-  s.rep.hidden=true;
-  const data=await api("/verify",{original:s.orig,translation:trans});
-  s.last=data.report;s.lastTranslation=trans;
-  const verdict=parseVerdict(data.report);
-  setVerdict(s,verdict);
-  renderReport(s.rep,data.report);s.rep.hidden=false;
-  s.fixBtn.hidden=verdict==="ok";
-}
-function invalidate(s){
-  if(s.t.value.trim()===s.lastTranslation)return;
-  s.last="";s.lastTranslation="";
-  s.rep.hidden=true;s.fixBtn.hidden=true;
-  setVerdict(s,"unk","수정됨 · 재검증 필요");
-}
-function buildSeg(i,total,item){
-  const s={orig:item.orig,last:"",lastTranslation:""};
-  s.root=el("div","seg");s.root.dataset.v="unk";
-  const head=el("div","seg-head");
-  s.badge=el("span","badge","자동 검증 대기");
-  const actions=el("div","seg-actions");
-  s.fixBtn=el("button","secondary","오류 수정하기");
-  s.fixBtn.type="button";s.fixBtn.hidden=true;
-  const checkBtn=el("button","secondary","다시 검증");
-  checkBtn.type="button";
-  actions.append(s.fixBtn,checkBtn);
-  head.append(el("span","seg-no",`구간 ${i+1} / ${total}`),s.badge,actions);
-  const grid=el("div","compare-grid");
-  const left=el("div","compare-panel");
-  left.append(el("div","compare-head","영어 원문"),el("div","original-content",item.orig));
-  const right=el("div","compare-panel");
-  right.append(el("div","compare-head","한국어 번역문"));
-  s.t=el("textarea","translation-content");s.t.value=item.trans;
-  right.append(s.t);grid.append(left,right);
-  s.rep=el("div","seg-report");s.rep.hidden=true;
-  s.root.append(head,grid,s.rep);
-  s.t.addEventListener("input",()=>invalidate(s));
-  checkBtn.addEventListener("click",async()=>{
-    checkBtn.disabled=true;
-    try{await verifySeg(s)}catch(e){s.rep.hidden=false;s.rep.textContent=e.message;setVerdict(s,"err")}
-    finally{checkBtn.disabled=false}
-  });
-  s.fixBtn.addEventListener("click",async()=>{
-    s.fixBtn.disabled=true;
-    const old=s.t.value;
-    try{
-      const hint=reportHint(s.last);
-      statusBox.textContent="오류 지적을 반영해 번역을 수정하고 있습니다…";
-      const data=await api("/translate",{text:s.orig,hint:"이전 검증에서 발견된 문제를 반드시 반영하세요.\n"+hint+"\n기존 번역문:\n"+old});
-      if(!data.translation)throw new Error("수정 번역을 받지 못했습니다.");
-      s.t.value=data.translation;s.last="";s.lastTranslation="";
+
+function buildSeg(i, total, item) {
+  const s = { orig: item.orig, last: "" };
+  s.root = el("div", "seg");
+  s.root.dataset.v = "unk";
+
+  const head = el("div", "seg-head");
+  s.badge = el("span", "badge", "검증 대기");
+  const acts = el("div", "seg-actions");
+
+  s.verifyButton = el("button", "secondary", "수정 후 다시 검증");
+  s.repairButton = el("button", "secondary", "AI가 올바르게 수정");
+  s.verifyButton.type = s.repairButton.type = "button";
+  s.verifyButton.hidden = true;
+  s.repairButton.hidden = true;
+
+  acts.append(s.verifyButton, s.repairButton);
+  head.append(el("span", "seg-no", `구간 ${i + 1} / ${total}`), s.badge, acts);
+
+  const grid = el("div", "compare-grid");
+  const left = el("div", "compare-panel");
+  left.append(el("div", "original-content", item.orig));
+
+  const right = el("div", "compare-panel");
+  s.t = el("textarea", "translation-content");
+  s.t.value = item.trans;
+  s.t.spellcheck = false;
+  s.t.setAttribute("aria-label", `구간 ${i + 1} 번역문 편집`);
+  right.append(s.t);
+  grid.append(left, right);
+
+  s.rep = el("div", "seg-report");
+  s.rep.hidden = true;
+  s.root.append(head, grid, s.rep);
+
+  s.verifyButton.addEventListener("click", async () => {
+    setBusy(true);
+    try {
       await verifySeg(s);
-      statusBox.textContent="수정 및 재검증이 완료되었습니다.";
-    }catch(e){statusBox.textContent="수정에 실패했습니다: "+e.message}
-    finally{s.fixBtn.disabled=false}
+    } catch (e) {
+      failSeg(s, e);
+    } finally {
+      setBusy(false);
+    }
   });
+
+  s.repairButton.addEventListener("click", () => retranslateSeg(s));
+
+  /* 번역문을 직접 수정하면 이전 검증 결과는 무효화 */
+  s.t.addEventListener("input", () => {
+    s.last = "";
+    s.rep.hidden = true;
+    setVerdict(s, "unk", "수정됨 · 재검증 필요");
+    s.verifyButton.hidden = false;
+    s.repairButton.hidden = true;
+  });
+
   return s;
 }
-async function verifyAll(){
-  let ok=0,issues=0,failed=0;
-  for(let i=0;i<segs.length;i++){
-    statusBox.textContent=`자동 검증 중… ${i+1} / ${segs.length} 구간`;
-    try{
-      await verifySeg(segs[i]);
-      if(segs[i].verdict==="ok")ok++;else issues++;
-    }catch(e){
-      failed++;setVerdict(segs[i],"err");
-      segs[i].rep.hidden=false;segs[i].rep.textContent="검증 실패: "+e.message;
-    }
+
+/* 검증 */
+const SECTIONS = ["종합 판정", "잘 번역된 부분", "수정이 필요한 부분", "전문 용어 검토", "최종 의견"];
+const LABEL = {
+  ok: "양호",
+  warn: "일부 수정 필요",
+  bad: "상당한 수정 필요",
+  unk: "판정 확인 필요",
+  err: "검증 실패"
+};
+
+function setVerdict(s, v, label) {
+  s.verdict = v;
+  s.root.dataset.v = v;
+  s.badge.className = "badge " + v;
+  s.badge.textContent = label || LABEL[v];
+}
+
+function splitReport(report) {
+  const parts = report.split(new RegExp(`\\[(${SECTIONS.join("|")})\\]`));
+  const out = [];
+  for (let i = 1; i < parts.length; i += 2) {
+    out.push([parts[i], (parts[i + 1] || "").trim()]);
   }
-  $("review-summary").textContent=`검증 통과 ${ok}개 · 수정 권장 ${issues}개 · 검증 실패 ${failed}개. 문제가 발견된 구간에서 '오류 수정하기'를 눌러주세요.`;
-  statusBox.textContent="자동 검증이 완료되었습니다.";
+  return out;
 }
-function renderSegments(items){
-  segBox.replaceChildren();segs=items.map((x,i)=>buildSeg(i,items.length,x));
-  segs.forEach(s=>segBox.append(s.root));
+
+function parseVerdict(report) {
+  const sec = splitReport(report).find(x => x[0] === "종합 판정");
+  const v = sec ? sec[1].split("\n")[0] : "";
+  if (v.includes("상당")) return "bad";
+  if (v.includes("일부")) return "warn";
+  if (v.includes("양호")) return "ok";
+  return "unk";
 }
-input.addEventListener("input",()=>{$("counter").textContent=input.value.length.toLocaleString()+" / 100,000"});
-translateBtn.addEventListener("click",async()=>{
-  const source=input.value.trim();
-  if(!source){statusBox.textContent="먼저 번역할 원문을 입력해 주세요.";return}
-  if(source.length>MAX_CHARS){statusBox.textContent="최대 100,000자까지 입력할 수 있습니다.";return}
-  const chunks=makeChunks(source);const results=[];
-  setBusy(true);resultBox.style.display="none";
-  try{
-    for(let i=0;i<chunks.length;i++){
-      statusBox.textContent=`번역 중… ${i+1} / ${chunks.length} 구간`;
-      const data=await api("/translate",{text:chunks[i]});
-      if(!data.translation)throw new Error("번역 결과가 비어 있습니다.");
-      results.push({orig:chunks[i],trans:data.translation});
-    }
-    renderSegments(results);
-    resultBox.style.display="block";
-    statusBox.textContent="번역 완료. 이제 원문과 자동 대조를 시작합니다.";
-    resultBox.scrollIntoView({behavior:"smooth",block:"start"});
-    await verifyAll();
-  }catch(e){statusBox.textContent="처리 실패: "+e.message}
-  finally{setBusy(false)}
+
+function renderReport(box, report) {
+  box.innerHTML = "";
+  const secs = splitReport(report).filter(x => x[1]);
+  if (!secs.length) {
+    box.append(el("div", "rep-body", report));
+    return;
+  }
+  secs.forEach(([title, body]) => {
+    const d = el("div", "rep-sec");
+    d.append(el("div", "rep-title", title), el("div", "rep-body", body));
+    box.append(d);
+  });
+}
+
+function failSeg(s, e) {
+  setVerdict(s, "err");
+  s.rep.hidden = false;
+  s.rep.innerHTML = "";
+  s.rep.append(el("div", "rep-body", `검증하지 못했습니다: ${e.message}`));
+  s.verifyButton.hidden = false;
+  s.repairButton.hidden = true;
+}
+
+async function verifySeg(s) {
+  const trans = s.t.value.trim();
+  if (!trans) throw new Error("번역문이 비어 있습니다.");
+
+  setVerdict(s, "unk", "검증 중…");
+  s.verifyButton.hidden = true;
+  s.repairButton.hidden = true;
+  s.rep.hidden = true;
+
+  const data = await api("/verify", {
+    original: s.orig,
+    translation: trans
+  });
+
+  s.last = data.report;
+  const verdict = parseVerdict(data.report);
+  setVerdict(s, verdict);
+  renderReport(s.rep, data.report);
+  s.rep.hidden = false;
+  s.verifyButton.hidden = true;
+  s.repairButton.hidden = !(verdict === "warn" || verdict === "bad");
+}
+
+filterBtn.addEventListener("click", () => {
+  const on = segBox.classList.toggle("only-issues");
+  filterBtn.textContent = on ? "전체 구간 보기" : "수정 필요 구간만 보기";
 });
-verifyAllBtn.addEventListener("click",async()=>{
+
+/* 선택 구간 AI 재번역 및 자동 재검증 */
+async function retranslateSeg(s) {
+  const sec = splitReport(s.last || "").find(x => x[0] === "수정이 필요한 부분");
+
   setBusy(true);
-  try{await verifyAll()}finally{setBusy(false)}
-});
-filterBtn.addEventListener("click",()=>{
-  segBox.classList.toggle("only-issues");
-  filterBtn.textContent=segBox.classList.contains("only-issues")?"전체 구간 보기":"수정 필요 구간만 보기";
-});
-$("copy-btn").addEventListener("click",async()=>{
-  const text=segs.map(s=>s.t.value).join("\n\n");
-  try{await navigator.clipboard.writeText(text);statusBox.textContent="번역문을 복사했습니다."}
-  catch{statusBox.textContent="복사할 수 없습니다. 번역문을 직접 선택해 주세요."}
-});
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t===tab));
-  ["paste","url","pdf","image"].forEach(name=>$(name+"-pane").hidden=name!==tab.dataset.tab);
-}));
-async function putText(text){
-  input.value=text.slice(0,MAX_CHARS);
-  $("counter").textContent=input.value.length.toLocaleString()+" / 100,000";
-  document.querySelector('[data-tab="paste"]').click();
-  statusBox.textContent="원문을 불러왔습니다. 내용을 확인한 뒤 번역을 시작해 주세요.";
+  setVerdict(s, "unk", "AI 수정 중…");
+  s.repairButton.hidden = true;
+  s.verifyButton.hidden = true;
+  s.rep.hidden = true;
+
+  try {
+    const hint = sec
+      ? sec[1]
+      : "원문과 의미가 일치하도록 정확하게 번역하고, 누락·추가·부정·논리 관계의 오류를 바로잡으세요.";
+
+    const data = await api("/translate", {
+      text: s.orig,
+      hint
+    });
+
+    s.t.value = data.translation;
+    s.last = "";
+    statusBox.textContent = "AI가 수정했습니다. 수정된 번역문을 다시 검증하고 있습니다…";
+
+    await verifySeg(s);
+
+    statusBox.textContent = s.verdict === "ok"
+      ? "수정 및 재검증이 완료되었습니다."
+      : "수정 후 재검증이 완료되었습니다. 결과를 원문과 함께 확인해 주세요.";
+  } catch (e) {
+    failSeg(s, e);
+  } finally {
+    setBusy(false);
+  }
 }
-$("url-btn").addEventListener("click",async()=>{
-  const url=$("url-input").value.trim();
-  if(!url){$("url-status").textContent="URL을 입력해 주세요.";return}
-  $("url-btn").disabled=true;
-  try{
-    const data=await api("/fetch-url",{url});
-    await putText(data.text);
-    $("url-status").textContent=(data.title||"페이지")+" 불러오기 완료."+(data.truncated?" 일부 내용이 길이 제한으로 잘렸습니다.":"");
-  }catch(e){$("url-status").textContent=e.message}
-  finally{$("url-btn").disabled=false}
+
+/* 번역문 복사 */
+copyButton.addEventListener("click", async () => {
+  const translation = segs.map(s => s.t.value.trim()).filter(Boolean).join("\n\n");
+
+  if (!translation) {
+    statusBox.textContent = "복사할 번역문이 없습니다.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(translation);
+    statusBox.textContent = "수정된 번역문을 클립보드에 복사했습니다.";
+  } catch (error) {
+    const tmp = el("textarea");
+    tmp.value = translation;
+    document.body.append(tmp);
+    tmp.select();
+    const ok = document.execCommand("copy");
+    tmp.remove();
+    statusBox.textContent = ok
+      ? "번역문을 복사했습니다."
+      : "복사에 실패했습니다. 번역문을 직접 선택해 복사해 주세요.";
+  }
 });
-$("pdf-input").addEventListener("change",async e=>{
-  const file=e.target.files[0];if(!file)return;
-  $("pdf-status").textContent="PDF 텍스트 추출을 위해 PDF.js가 필요합니다. 다음 단계에서 PDF.js 연결을 진행할게요.";
+
+/* 입력 ① URL / DOI */
+$("url-btn").addEventListener("click", async () => {
+  const box = $("url-status");
+  let u = $("url-input").value.trim().replace(/^doi:\s*/i, "");
+
+  if (!u) {
+    box.textContent = "논문 URL 또는 DOI를 입력해 주세요.";
+    return;
+  }
+
+  if (/^10\.\d{4,9}\//.test(u)) u = "https://doi.org/" + u;
+  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+
+  setBusy(true);
+  box.textContent = "페이지를 불러오는 중입니다…";
+
+  try {
+    const d = await api("/fetch-url", { url: u });
+    box.textContent = "";
+
+    loadSource(
+      d.text,
+      `URL에서 ${d.text.length.toLocaleString()}자를 가져왔습니다.` +
+      (d.title ? `\n제목: ${d.title}` : "") +
+      (d.truncated
+        ? `\n주의: 원문이 ${Number(d.totalChars || d.text.length).toLocaleString()}자 이상으로 확인되어 앞부분 100,000자까지만 가져왔습니다.`
+        : "") +
+      "\n메뉴·참고문헌 등 불필요한 부분이 섞였을 수 있습니다."
+    );
+  } catch (e) {
+    box.textContent = e.message;
+  } finally {
+    setBusy(false);
+  }
 });
-$("image-input").addEventListener("change",async e=>{
-  const files=[...e.target.files];if(!files.length)return;
-  $("image-status").textContent="이미지 OCR 연결은 다음 단계에서 복구할게요. 현재는 텍스트 붙여넣기와 URL 가져오기를 사용할 수 있습니다.";
+
+/* 입력 ② PDF */
+function reflow(lines) {
+  const ls = lines.map(l => l.trim()).filter(Boolean);
+  const max = Math.max(0, ...ls.map(l => l.length));
+  let out = "";
+
+  ls.forEach((l, i) => {
+    out += l;
+    const next = ls[i + 1];
+    if (next === undefined) return;
+
+    if (/[a-z]-$/.test(l) && /^[a-z]/.test(next)) {
+      out = out.slice(0, -1);
+    } else if (/[.?!:]$/.test(l) && l.length < max * 0.7) {
+      out += "\n\n";
+    } else {
+      out += " ";
+    }
+  });
+
+  return out;
+}
+
+$("pdf-input").addEventListener("change", async ev => {
+  const file = ev.target.files[0];
+  const box = $("pdf-status");
+  if (!file) return;
+
+  if (file.size > 40 * 1024 * 1024) {
+    box.textContent = "파일이 너무 큽니다. (최대 40MB)";
+    return;
+  }
+
+  setBusy(true);
+
+  try {
+    box.textContent = "PDF를 읽는 중입니다…";
+    await loadScript(PDFJS);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+
+    const pdf = await pdfjsLib.getDocument({
+      data: await file.arrayBuffer()
+    }).promise;
+
+    const pages = [];
+
+    for (let p = 1; p <= pdf.numPages; p++) {
+      box.textContent = `텍스트 추출 중… ${p} / ${pdf.numPages} 쪽`;
+
+      const content = await (await pdf.getPage(p)).getTextContent();
+      const lines = [];
+      let cur = "";
+      let lastY = null;
+
+      for (const it of content.items) {
+        const y = it.transform[5];
+
+        if (lastY !== null && Math.abs(y - lastY) > 2) {
+          lines.push(cur);
+          cur = "";
+        }
+
+        cur += it.str;
+        lastY = y;
+      }
+
+      if (cur) lines.push(cur);
+      pages.push(reflow(lines));
+    }
+
+    const text = pages.join("\n\n").trim();
+
+    if (text.length < 200) {
+      throw new Error("추출된 텍스트가 거의 없습니다. 스캔본 PDF로 보입니다. 페이지를 캡처해 '사진(OCR)' 탭에 올려 주세요.");
+    }
+
+    box.textContent = "";
+
+    loadSource(
+      text,
+      `PDF ${pdf.numPages}쪽에서 ${text.length.toLocaleString()}자를 추출했습니다.\n2단 편집, 머리글·쪽번호, 표·수식은 순서가 섞일 수 있습니다.`
+    );
+  } catch (e) {
+    box.textContent = "PDF를 처리하지 못했습니다.\n" + e.message;
+  } finally {
+    ev.target.value = "";
+    setBusy(false);
+  }
+});
+
+/* 입력 ③ 사진 OCR */
+function cleanOcr(t) {
+  return t
+    .replace(/([a-z])-\n(?=[a-z])/g, "$1")
+    .replace(/([^\n])\n(?!\n)/g, "$1 ")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+$("image-input").addEventListener("change", async ev => {
+  const files = [...ev.target.files];
+  const box = $("image-status");
+  if (!files.length) return;
+
+  setBusy(true);
+
+  try {
+    box.textContent = "인식 엔진을 불러오는 중입니다…";
+    await loadScript(TESSERACT);
+
+    const texts = [];
+
+    for (let i = 0; i < files.length; i++) {
+      const tag = `사진 ${i + 1} / ${files.length}`;
+
+      const { data } = await Tesseract.recognize(files[i], "eng", {
+        logger: m => {
+          box.textContent = m.status === "recognizing text"
+            ? `${tag} 글자 인식 중… ${Math.round(m.progress * 100)}%`
+            : `${tag} 준비 중… (처음에는 언어 데이터를 내려받아 시간이 걸립니다)`;
+        }
+      });
+
+      texts.push(cleanOcr(data.text));
+    }
+
+    const text = texts.join("\n\n").trim();
+
+    if (text.length < 20) {
+      throw new Error("글자를 거의 인식하지 못했습니다. 더 선명하고 정면에서 찍은 사진을 사용해 주세요.");
+    }
+
+    box.textContent = "";
+
+    loadSource(
+      text,
+      `사진 ${files.length}장에서 ${text.length.toLocaleString()}자를 인식했습니다.\nOCR은 오인식(예: l↔1, rn↔m)이 생길 수 있으니 원문을 꼭 확인해 주세요.`
+    );
+  } catch (e) {
+    box.textContent = "사진을 처리하지 못했습니다.\n" + e.message;
+  } finally {
+    ev.target.value = "";
+    setBusy(false);
+  }
 });
 </script>
 </body>
