@@ -540,6 +540,20 @@ footer{
 .verify-note{margin:0 0 16px;text-align:right}
 .secondary:disabled,.primary:disabled{opacity:.5;cursor:wait}
 @media(max-width:600px){.url-row{flex-direction:column}.seg-actions{margin-left:0}}
+
+/* ---- 번역 이력 / 안내 ---- */
+.history{margin-top:26px}
+.h-item{display:flex;gap:12px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}
+.h-meta{min-width:0;font:12px/1.7 "Noto Serif KR",serif;color:#4a5158}
+.h-meta small{display:block;font-size:10px;color:#a09b91}
+.h-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.h-actions{display:flex;gap:8px;flex-shrink:0}
+.h-empty{border-top:1px solid var(--line);padding:14px 0;font:11px/1.8 "Noto Serif KR",serif;color:#a09b91}
+.policy{margin-top:14px;border:1px solid var(--line);background:#fbfaf5;padding:14px 20px;font:11px/1.9 "Noto Serif KR",serif;color:#77776f}
+.policy summary{cursor:pointer;font:600 11px "DM Sans",sans-serif;letter-spacing:.5px;color:var(--navy)}
+.policy ul{margin:12px 0 4px;padding-left:18px}
+.policy li{margin-bottom:6px}
+
 </style>
 </head>
 
@@ -654,11 +668,32 @@ footer{
         </div>
       </div>
 
+      <section class="history" id="history-box">
+        <div class="side-caption">Recent translations · 이 브라우저에만 저장됩니다</div>
+        <div id="history-list"></div>
+        <div class="result-actions" style="justify-content:flex-start">
+          <button class="secondary" id="history-clear" type="button">이력 전체 삭제</button>
+        </div>
+      </section>
+
       <div class="disclaimer">
         번역 결과는 연구자의 이해와 검토를 돕기 위한 초안입니다.
         전문 용어, 인용문, 표와 참고문헌은 원문과 대조해 확인해 주세요.
         긴 문서는 처리 시간과 AI 사용량이 증가할 수 있습니다.
       </div>
+
+      <details class="policy">
+        <summary>개인정보 처리 및 저작권 안내</summary>
+        <ul>
+          <li><b>전송되는 정보</b>: 번역·검증·URL 불러오기를 위해 입력한 원문, 번역문, URL이 Cloudflare 서버(Workers AI)로 전송되어 처리됩니다. 이 서비스는 그 내용을 별도로 저장하지 않습니다.</li>
+          <li><b>브라우저에서만 처리되는 정보</b>: PDF 파일과 사진은 이 브라우저에서만 처리되며 서버로 전송되지 않습니다. 단, 추출된 텍스트는 번역할 때 서버로 전송됩니다.</li>
+          <li><b>번역 이력</b>: 최근 번역은 이 브라우저의 저장소에만 저장되며, '이력 전체 삭제'로 지울 수 있습니다. 공용 컴퓨터에서는 사용 후 꼭 삭제해 주세요.</li>
+          <li><b>접속 기록</b>: 인프라 제공업체(Cloudflare)의 운영 로그에 접속 정보(IP 주소 등)가 남을 수 있습니다.</li>
+          <li><b>입력하지 말아야 할 자료</b>: 이름·연락처 등 개인정보, 내담자·연구참여자를 식별할 수 있는 자료, 공개되지 않은 연구자료는 입력하지 마세요.</li>
+          <li><b>저작권</b>: 이용할 권한이 있는 자료만 입력해 주세요. 번역문은 AI가 만든 초안이며, 원저작물의 권리는 원저자와 출판사에 있습니다. 번역문을 공개·배포하거나 논문에 인용할 때는 출처 표기와 이용 허락 여부를 확인해 주세요.</li>
+        </ul>
+      </details>
+
     </div>
 
     <aside class="side">
@@ -755,7 +790,7 @@ function loadScript(src) {
 
 function setBusy(busy) {
   document.querySelectorAll(
-    "#translate-btn, #verify-all-btn, #url-btn, .seg button"
+    "#translate-btn, #verify-all-btn, #url-btn, .seg button, .h-item button"
   ).forEach(b => { b.disabled = busy; });
 }
 
@@ -878,6 +913,8 @@ button.addEventListener("click", async () => {
     }
 
     renderSegments(results);
+    currentId = Date.now();
+    saveHistory();
     resultBox.style.display = "block";
     statusBox.textContent =
       `번역이 완료되었습니다. (${chunks.length}개 구간) 'AI 번역 검증'으로 원문과의 일치 여부를 확인해 보세요.`;
@@ -1075,6 +1112,7 @@ async function retranslateSeg(s) {
     const data = await api("/translate", { text: s.orig, hint: sec ? sec[1] : "" });
     s.t.value = data.translation;
     setVerdict(s, "unk", "미검증 (재번역됨)");
+    saveHistory();
   } catch (e) {
     failSeg(s, e, "재번역");
   } finally {
@@ -1241,6 +1279,104 @@ $("image-input").addEventListener("change", async ev => {
     setBusy(false);
   }
 });
+
+/* ---------- 번역 이력 (이 브라우저의 localStorage에만 저장) ---------- */
+
+const HIST_KEY = "rr-history-v1";
+const HIST_MAX = 5;
+let currentId = null;
+let saveTimer = null;
+
+function histRead() {
+  try { return JSON.parse(localStorage.getItem(HIST_KEY)) || []; }
+  catch (e) { return []; }
+}
+
+function histWrite(list) {
+  // 저장 공간이 부족하면 가장 오래된 이력부터 지우며 재시도
+  while (list.length) {
+    try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); return true; }
+    catch (e) { list.pop(); }
+  }
+  try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+  return false;
+}
+
+function saveHistory() {
+  if (!currentId || !segs.length) return;
+  const items = segs.map(s => ({ orig: s.orig, trans: s.t.value }));
+  const list = histRead().filter(h => h.id !== currentId);
+  list.unshift({
+    id: currentId,
+    time: new Date().toISOString(),
+    title: items[0].orig.replace(/\s+/g, " ").slice(0, 60),
+    items
+  });
+  histWrite(list.slice(0, HIST_MAX));
+  renderHistory();
+}
+
+function renderHistory() {
+  const box = $("history-list");
+  box.innerHTML = "";
+  const list = histRead();
+  $("history-clear").hidden = !list.length;
+
+  if (!list.length) {
+    box.append(el("div", "h-empty", "저장된 번역 이력이 없습니다. 번역을 마치면 최근 5건이 자동으로 저장됩니다."));
+    return;
+  }
+
+  list.forEach(h => {
+    const row = el("div", "h-item");
+    const meta = el("div", "h-meta");
+    const when = new Date(h.time).toLocaleString("ko-KR");
+    meta.append(
+      el("div", "h-title", h.title || "(제목 없음)"),
+      el("small", null, `${when} · ${h.items.length}개 구간`)
+    );
+    const acts = el("div", "h-actions");
+    const load = el("button", "secondary", "불러오기");
+    const del = el("button", "secondary", "삭제");
+    load.type = del.type = "button";
+    load.addEventListener("click", () => loadHistory(h.id));
+    del.addEventListener("click", () => {
+      histWrite(histRead().filter(x => x.id !== h.id));
+      renderHistory();
+    });
+    acts.append(load, del);
+    row.append(meta, acts);
+    box.append(row);
+  });
+}
+
+function loadHistory(id) {
+  const h = histRead().find(x => x.id === id);
+  if (!h) return;
+  currentId = h.id;
+  input.value = h.items.map(i => i.orig).join("\n\n");
+  input.dispatchEvent(new Event("input"));
+  renderSegments(h.items.map(i => ({ orig: i.orig, trans: i.trans })));
+  resultBox.style.display = "block";
+  document.querySelector('.tab[data-tab="paste"]').click();
+  statusBox.textContent =
+    "저장된 번역을 불러왔습니다. 검증 결과는 저장되지 않으므로 필요하면 다시 검증해 주세요.";
+  resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// 번역문을 고치면 잠시 뒤 자동 저장
+segBox.addEventListener("input", () => {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveHistory, 800);
+});
+
+$("history-clear").addEventListener("click", () => {
+  if (!confirm("저장된 번역 이력을 모두 삭제할까요?")) return;
+  try { localStorage.removeItem(HIST_KEY); } catch (e) {}
+  renderHistory();
+});
+
+renderHistory();
 </script>
 </body>
 </html>
