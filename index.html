@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ko">
 <head>
@@ -5,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research, Refined. — Academic Translation Studio</title>
 <meta name="description" content="학술 번역의 정밀함을 설계하다.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
@@ -178,6 +180,7 @@ footer{
 
 <body>
 <div class="topline"></div>
+
 <header>
   <div class="brand">Research, <em>Refined.</em></div>
   <div class="header-right">Academic Translation _ JW PARK &nbsp; / &nbsp; 01</div>
@@ -215,15 +218,19 @@ footer{
             <label for="source-text">SOURCE TEXT / 영문 원문</label>
             <span class="field-note">ENGLISH → KOREAN</span>
           </div>
+
           <textarea id="source-text" maxlength="100000" placeholder="번역할 영문 논문 원문을 이곳에 붙여넣으세요.&#10;&#10;초록부터 본문까지, 최대 100,000자까지 입력할 수 있습니다."></textarea>
+
           <div class="below-field">
             <span>문단 구분을 유지한 채 입력해 주세요.</span>
             <span class="counter" id="counter">0 / 100,000</span>
           </div>
+
           <div class="action-row">
-            <span class="helper">긴 원문은 작은 구간으로 나누어 순차 처리합니다.</span>
+            <span class="helper">긴 원문은 작은 구간으로 나누어 동시에 처리합니다.</span>
             <button class="primary" id="translate-btn" type="button">번역 시작 <span class="arrow">↗</span></button>
           </div>
+
           <div class="status" id="status" role="status" aria-live="polite"></div>
 
           <section class="result" id="result">
@@ -231,10 +238,12 @@ footer{
               <div class="result-title">Translation Review</div>
               <div class="result-tag">Original / Korean Draft</div>
             </div>
+
             <div class="result-actions" style="margin:0 0 8px">
               <button class="secondary" id="filter-btn" type="button">수정 필요 구간만 보기</button>
               <button class="secondary" id="copy-btn" type="button">번역문 복사</button>
             </div>
+
             <div class="helper verify-note">번역이 끝나면 AI가 각 구간을 원문과 자동 대조합니다. 오류가 발견된 구간에서 'AI가 올바르게 수정'을 눌러 주세요.</div>
             <div id="segments"></div>
           </section>
@@ -245,10 +254,12 @@ footer{
             <label for="url-input">PAPER URL / DOI</label>
             <span class="field-note">WEB → TEXT</span>
           </div>
+
           <div class="url-row">
             <input id="url-input" type="text" inputmode="url" placeholder="https://… 또는 10.1037/…">
             <button class="primary" id="url-btn" type="button">불러오기 <span class="arrow">↗</span></button>
           </div>
+
           <p class="hint">논문 페이지의 본문(HTML)을 가져옵니다. 로그인·유료 결제가 필요한 사이트나 PDF 링크는 불러올 수 없으며, 그 경우 PDF 업로드를 이용해 주세요. 메뉴·참고문헌이 섞일 수 있으니 불러온 뒤 확인해 주세요.</p>
           <div class="status" id="url-status" role="status" aria-live="polite"></div>
         </div>
@@ -258,6 +269,7 @@ footer{
             <input id="pdf-input" type="file" accept="application/pdf,.pdf">
             <span>PDF 파일 선택 <span class="arrow" style="color:var(--gold)">↗</span></span>
           </label>
+
           <p class="hint">PDF 안의 텍스트를 이 브라우저에서 직접 추출하며, 파일은 서버로 전송되지 않습니다. 2단 편집 논문은 줄 순서가 섞일 수 있으니 번역 전에 원문을 확인해 주세요. 스캔 PDF는 '사진(OCR)' 탭을 이용해 주세요.</p>
           <div class="status" id="pdf-status" role="status" aria-live="polite"></div>
         </div>
@@ -267,6 +279,7 @@ footer{
             <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" multiple>
             <span>사진·캡처 이미지 선택 (여러 장 가능) <span class="arrow" style="color:var(--gold)">↗</span></span>
           </label>
+
           <p class="hint">영어 인쇄물 사진이나 스크린샷에서 글자를 인식(OCR)합니다. 이미지는 서버로 전송되지 않고 이 브라우저에서 처리됩니다. 선택한 순서대로 이어 붙이며, 수식·표·각주는 오인식되기 쉬우니 번역 전에 반드시 확인해 주세요. 처음 사용할 때는 언어 데이터를 내려받느라 시간이 걸립니다. (JPG·PNG·WebP 지원)</p>
           <div class="status" id="image-status" role="status" aria-live="polite"></div>
         </div>
@@ -285,16 +298,18 @@ footer{
         <div class="side-title">Context matters.</div>
         <div class="side-text">단어를 옮기는 데 그치지 않고, 학술적 문맥과 문장 사이의 논리적 관계를 고려합니다.</div>
       </div>
+
       <div class="side-block">
         <div class="side-number">02.</div>
         <div class="side-title">Terminology, refined.</div>
         <div class="side-text">심리학·상담학을 비롯한 학술 분야의 전문 용어와 개념적 일관성을 중요하게 다룹니다.</div>
       </div>
+
       <div class="side-block">
         <div class="side-caption">How it works</div>
         <div class="steps">
           <div class="step"><b>1</b><span>원문을 입력하거나 PDF·URL·사진으로 불러옵니다.</span></div>
-          <div class="step"><b>2</b><span>문맥 단위로 나누어 순차 번역합니다.</span></div>
+          <div class="step"><b>2</b><span>문맥 단위로 나누어 동시에 번역합니다.</span></div>
           <div class="step"><b>3</b><span>번역 후 AI가 자동으로 원문과 대조합니다.</span></div>
           <div class="step"><b>4</b><span>오류가 발견되면 AI가 해당 구간을 수정하고 다시 검증합니다.</span></div>
         </div>
@@ -312,6 +327,8 @@ footer{
 const API_BASE = "https://academic-translator-api.pjw20113.workers.dev";
 const MAX_CHARS = 100000;
 const TARGET_CHUNK = 2600;
+const CONCURRENCY = 2;
+
 const PDFJS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 const PDFJS_WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
@@ -342,22 +359,31 @@ async function api(path, payload) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
+
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || data.message || "서버 오류 " + response.status);
+
+  if (!response.ok) {
+    throw new Error(data.error || data.message || "서버 오류 " + response.status);
+  }
+
   return data;
 }
 
 const scriptCache = {};
+
 function loadScript(src) {
   if (!scriptCache[src]) {
     scriptCache[src] = new Promise((resolve, reject) => {
       const s = document.createElement("script");
       s.src = src;
       s.onload = resolve;
-      s.onerror = () => reject(new Error("필요한 라이브러리를 불러오지 못했습니다. 네트워크를 확인해 주세요."));
+      s.onerror = () => reject(
+        new Error("필요한 라이브러리를 불러오지 못했습니다. 네트워크를 확인해 주세요.")
+      );
       document.head.appendChild(s);
     });
   }
+
   return scriptCache[src];
 }
 
@@ -368,40 +394,62 @@ function setBusy(busy) {
 }
 
 input.addEventListener("input", () => {
-  counter.textContent = `${input.value.length.toLocaleString()} / ${MAX_CHARS.toLocaleString()}`;
+  counter.textContent =
+    `${input.value.length.toLocaleString()} / ${MAX_CHARS.toLocaleString()}`;
 });
 
 /* 입력 방식 탭 전환 */
 const PANES = ["paste", "url", "pdf", "image"];
+
 document.querySelectorAll(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === tab));
-    PANES.forEach(name => { $(`${name}-pane`).hidden = name !== tab.dataset.tab; });
+    document.querySelectorAll(".tab").forEach(t => {
+      t.classList.toggle("active", t === tab);
+    });
+
+    PANES.forEach(name => {
+      $(`${name}-pane`).hidden = name !== tab.dataset.tab;
+    });
   });
 });
 
 function loadSource(text, note) {
   const clipped = text.length > MAX_CHARS;
+
   input.value = text.slice(0, MAX_CHARS);
   input.dispatchEvent(new Event("input"));
+
   document.querySelector('.tab[data-tab="paste"]').click();
-  statusBox.textContent = note +
+
+  statusBox.textContent =
+    note +
     (clipped ? "\n100,000자를 넘는 부분은 잘렸습니다." : "") +
     "\n내용을 확인·수정한 뒤 '번역 시작'을 눌러 주세요.";
-  input.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  input.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
 /* 원문 구간 분할 */
 function splitLongPiece(piece, limit) {
   const output = [];
   let rest = piece;
+
   while (rest.length > limit) {
     let cut = rest.lastIndexOf(" ", limit);
-    if (cut < Math.floor(limit * 0.55)) cut = limit;
+
+    if (cut < Math.floor(limit * 0.55)) {
+      cut = limit;
+    }
+
     output.push(rest.slice(0, cut));
     rest = rest.slice(cut);
   }
+
   if (rest) output.push(rest);
+
   return output;
 }
 
@@ -409,74 +457,162 @@ function makeChunks(text, limit = TARGET_CHUNK) {
   const paragraphs = text.match(/[^\n]*(?:\n+|$)/g).filter(Boolean);
   const chunks = [];
   let current = "";
+
   for (const paragraph of paragraphs) {
-    const pieces = paragraph.length > limit ? splitLongPiece(paragraph, limit) : [paragraph];
+    const pieces =
+      paragraph.length > limit
+        ? splitLongPiece(paragraph, limit)
+        : [paragraph];
+
     for (const piece of pieces) {
       if (current.length && current.length + piece.length > limit) {
         chunks.push(current);
         current = "";
       }
+
       current += piece;
     }
   }
+
   if (current) chunks.push(current);
+
   return chunks.length ? chunks : [text];
+}
+
+/* 여러 구간을 제한된 동시성으로 처리 */
+async function runInBatches(items, limit, worker, onProgress) {
+  const results = new Array(items.length);
+
+  for (let start = 0; start < items.length; start += limit) {
+    const end = Math.min(start + limit, items.length);
+
+    if (onProgress) {
+      onProgress(start, end, items.length);
+    }
+
+    const batch = items.slice(start, end);
+
+    const batchResults = await Promise.all(
+      batch.map((item, index) => worker(item, start + index))
+    );
+
+    batchResults.forEach((result, index) => {
+      results[start + index] = result;
+    });
+  }
+
+  return results;
 }
 
 /* 번역 및 자동 검증 */
 button.addEventListener("click", async () => {
   const source = input.value.trim();
+
   if (!source) {
     statusBox.textContent = "먼저 번역할 원문을 입력해 주세요.";
     return;
   }
+
   if (source.length > MAX_CHARS) {
     statusBox.textContent = "입력 가능한 최대 글자 수는 100,000자입니다.";
     return;
   }
 
-  const chunks = makeChunks(source).map(c => c.trim()).filter(Boolean);
-  const results = [];
+  const chunks = makeChunks(source)
+    .map(c => c.trim())
+    .filter(Boolean);
+
   setBusy(true);
   resultBox.style.display = "none";
-  statusBox.textContent = `번역을 준비하고 있습니다. 총 ${chunks.length}개 구간입니다.`;
 
   try {
-    for (let i = 0; i < chunks.length; i++) {
-      statusBox.textContent = `번역 중… ${i + 1} / ${chunks.length} 구간`;
-      try {
-        const data = await api("/translate", { text: chunks[i] });
-        if (!data.translation) throw new Error("번역 결과를 받지 못했습니다.");
-        results.push({ orig: chunks[i], trans: data.translation });
-      } catch (e) {
-        throw new Error(`${i + 1}번째 구간에서 중단: ${e.message}`);
-      }
-    }
+    statusBox.textContent =
+      `번역 준비 중 · 총 ${chunks.length}개 구간`;
 
+    /* 1단계: 번역을 2개씩 병렬 처리 */
+    const results = await runInBatches(
+      chunks,
+      CONCURRENCY,
+
+      async (chunk, index) => {
+        try {
+          const data = await api("/translate", {
+            text: chunk
+          });
+
+          if (!data.translation) {
+            throw new Error("번역 결과를 받지 못했습니다.");
+          }
+
+          return {
+            orig: chunk,
+            trans: data.translation
+          };
+
+        } catch (e) {
+          throw new Error(
+            `${index + 1}번째 구간에서 중단: ${e.message}`
+          );
+        }
+      },
+
+      (start, end, total) => {
+        statusBox.textContent =
+          `AI 번역 중… ${end} / ${total} 구간 처리 중`;
+      }
+    );
+
+    /* 결과는 원문 순서대로 유지 */
     renderSegments(results);
+
     resultBox.style.display = "block";
-    resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
 
+    resultBox.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    /* 2단계: 검증도 2개씩 병렬 처리 */
     let failed = 0;
-    for (let i = 0; i < segs.length; i++) {
-      statusBox.textContent = `번역 완료 · 자동 검증 중… ${i + 1} / ${segs.length} 구간`;
-      try {
-        await verifySeg(segs[i]);
-      } catch (e) {
-        failed++;
-        failSeg(segs[i], e);
-      }
-    }
 
-    const count = v => segs.filter(s => s.verdict === v).length;
+    await runInBatches(
+      segs,
+      CONCURRENCY,
+
+      async s => {
+        try {
+          await verifySeg(s);
+          return true;
+
+        } catch (e) {
+          failed++;
+          failSeg(s, e);
+          return false;
+        }
+      },
+
+      (start, end, total) => {
+        statusBox.textContent =
+          `번역 완료 · 자동 검증 중… ${end} / ${total} 구간`;
+      }
+    );
+
+    const count = v =>
+      segs.filter(s => s.verdict === v).length;
+
     statusBox.textContent =
       `번역 및 자동 검증 완료 · 양호 ${count("ok")} · 수정 권장 ${count("warn")} · 오류 발견 ${count("bad")}` +
       (failed ? ` · 검증 실패 ${failed}` : "") +
-      (count("warn") + count("bad") > 0
-        ? "\n문제가 표시된 구간에서 'AI가 올바르게 수정'을 눌러 주세요."
-        : "\n모든 구간을 확인했습니다. 최종 사용 전 원문과 번역문을 함께 검토해 주세요.");
+      (
+        count("warn") + count("bad") > 0
+          ? "\n문제가 표시된 구간에서 'AI가 올바르게 수정'을 눌러 주세요."
+          : "\n모든 구간을 확인했습니다. 최종 사용 전 원문과 번역문을 함께 검토해 주세요."
+      );
+
   } catch (error) {
-    statusBox.textContent = `번역을 완료하지 못했습니다.\n${error.message}\n잠시 후 다시 시도해 주세요.`;
+    statusBox.textContent =
+      `번역을 완료하지 못했습니다.\n${error.message}\n잠시 후 다시 시도해 주세요.`;
+
   } finally {
     setBusy(false);
   }
@@ -487,46 +623,66 @@ function renderSegments(items) {
   segBox.innerHTML = "";
   segBox.classList.remove("only-issues");
   filterBtn.textContent = "수정 필요 구간만 보기";
+
   segs = items.map((it, i) => buildSeg(i, items.length, it));
+
   segs.forEach(s => segBox.appendChild(s.root));
 }
 
 function buildSeg(i, total, item) {
-  const s = { orig: item.orig, last: "" };
+  const s = {
+    orig: item.orig,
+    last: ""
+  };
+
   s.root = el("div", "seg");
   s.root.dataset.v = "unk";
 
   const head = el("div", "seg-head");
   s.badge = el("span", "badge", "검증 대기");
+
   const acts = el("div", "seg-actions");
 
   s.verifyButton = el("button", "secondary", "수정 후 다시 검증");
   s.repairButton = el("button", "secondary", "AI가 올바르게 수정");
-  s.verifyButton.type = s.repairButton.type = "button";
+
+  s.verifyButton.type = "button";
+  s.repairButton.type = "button";
+
   s.verifyButton.hidden = true;
   s.repairButton.hidden = true;
 
   acts.append(s.verifyButton, s.repairButton);
-  head.append(el("span", "seg-no", `구간 ${i + 1} / ${total}`), s.badge, acts);
+
+  head.append(
+    el("span", "seg-no", `구간 ${i + 1} / ${total}`),
+    s.badge,
+    acts
+  );
 
   const grid = el("div", "compare-grid");
+
   const left = el("div", "compare-panel");
   left.append(el("div", "original-content", item.orig));
 
   const right = el("div", "compare-panel");
+
   s.t = el("textarea", "translation-content");
   s.t.value = item.trans;
   s.t.spellcheck = false;
   s.t.setAttribute("aria-label", `구간 ${i + 1} 번역문 편집`);
+
   right.append(s.t);
   grid.append(left, right);
 
   s.rep = el("div", "seg-report");
   s.rep.hidden = true;
+
   s.root.append(head, grid, s.rep);
 
   s.verifyButton.addEventListener("click", async () => {
     setBusy(true);
+
     try {
       await verifySeg(s);
     } catch (e) {
@@ -536,13 +692,17 @@ function buildSeg(i, total, item) {
     }
   });
 
-  s.repairButton.addEventListener("click", () => retranslateSeg(s));
+  s.repairButton.addEventListener("click", () => {
+    retranslateSeg(s);
+  });
 
   /* 번역문을 직접 수정하면 이전 검증 결과는 무효화 */
   s.t.addEventListener("input", () => {
     s.last = "";
     s.rep.hidden = true;
+
     setVerdict(s, "unk", "수정됨 · 재검증 필요");
+
     s.verifyButton.hidden = false;
     s.repairButton.hidden = true;
   });
@@ -551,7 +711,14 @@ function buildSeg(i, total, item) {
 }
 
 /* 검증 */
-const SECTIONS = ["종합 판정", "잘 번역된 부분", "수정이 필요한 부분", "전문 용어 검토", "최종 의견"];
+const SECTIONS = [
+  "종합 판정",
+  "잘 번역된 부분",
+  "수정이 필요한 부분",
+  "전문 용어 검토",
+  "최종 의견"
+];
+
 const LABEL = {
   ok: "양호",
   warn: "일부 수정 필요",
@@ -568,51 +735,81 @@ function setVerdict(s, v, label) {
 }
 
 function splitReport(report) {
-  const parts = report.split(new RegExp(`\\[(${SECTIONS.join("|")})\\]`));
+  const parts = report.split(
+    new RegExp(`\\[(${SECTIONS.join("|")})\\]`)
+  );
+
   const out = [];
+
   for (let i = 1; i < parts.length; i += 2) {
-    out.push([parts[i], (parts[i + 1] || "").trim()]);
+    out.push([
+      parts[i],
+      (parts[i + 1] || "").trim()
+    ]);
   }
+
   return out;
 }
 
 function parseVerdict(report) {
-  const sec = splitReport(report).find(x => x[0] === "종합 판정");
+  const sec = splitReport(report).find(
+    x => x[0] === "종합 판정"
+  );
+
   const v = sec ? sec[1].split("\n")[0] : "";
+
   if (v.includes("상당")) return "bad";
   if (v.includes("일부")) return "warn";
   if (v.includes("양호")) return "ok";
+
   return "unk";
 }
 
 function renderReport(box, report) {
   box.innerHTML = "";
+
   const secs = splitReport(report).filter(x => x[1]);
+
   if (!secs.length) {
     box.append(el("div", "rep-body", report));
     return;
   }
+
   secs.forEach(([title, body]) => {
     const d = el("div", "rep-sec");
-    d.append(el("div", "rep-title", title), el("div", "rep-body", body));
+
+    d.append(
+      el("div", "rep-title", title),
+      el("div", "rep-body", body)
+    );
+
     box.append(d);
   });
 }
 
 function failSeg(s, e) {
   setVerdict(s, "err");
+
   s.rep.hidden = false;
   s.rep.innerHTML = "";
-  s.rep.append(el("div", "rep-body", `검증하지 못했습니다: ${e.message}`));
+
+  s.rep.append(
+    el("div", "rep-body", `검증하지 못했습니다: ${e.message}`)
+  );
+
   s.verifyButton.hidden = false;
   s.repairButton.hidden = true;
 }
 
 async function verifySeg(s) {
   const trans = s.t.value.trim();
-  if (!trans) throw new Error("번역문이 비어 있습니다.");
+
+  if (!trans) {
+    throw new Error("번역문이 비어 있습니다.");
+  }
 
   setVerdict(s, "unk", "검증 중…");
+
   s.verifyButton.hidden = true;
   s.repairButton.hidden = true;
   s.rep.hidden = true;
@@ -623,25 +820,36 @@ async function verifySeg(s) {
   });
 
   s.last = data.report;
+
   const verdict = parseVerdict(data.report);
+
   setVerdict(s, verdict);
   renderReport(s.rep, data.report);
+
   s.rep.hidden = false;
   s.verifyButton.hidden = true;
-  s.repairButton.hidden = !(verdict === "warn" || verdict === "bad");
+
+  s.repairButton.hidden =
+    !(verdict === "warn" || verdict === "bad");
 }
 
 filterBtn.addEventListener("click", () => {
   const on = segBox.classList.toggle("only-issues");
-  filterBtn.textContent = on ? "전체 구간 보기" : "수정 필요 구간만 보기";
+
+  filterBtn.textContent =
+    on ? "전체 구간 보기" : "수정 필요 구간만 보기";
 });
 
 /* 선택 구간 AI 재번역 및 자동 재검증 */
 async function retranslateSeg(s) {
-  const sec = splitReport(s.last || "").find(x => x[0] === "수정이 필요한 부분");
+  const sec = splitReport(s.last || "").find(
+    x => x[0] === "수정이 필요한 부분"
+  );
 
   setBusy(true);
+
   setVerdict(s, "unk", "AI 수정 중…");
+
   s.repairButton.hidden = true;
   s.verifyButton.hidden = true;
   s.rep.hidden = true;
@@ -658,15 +866,20 @@ async function retranslateSeg(s) {
 
     s.t.value = data.translation;
     s.last = "";
-    statusBox.textContent = "AI가 수정했습니다. 수정된 번역문을 다시 검증하고 있습니다…";
+
+    statusBox.textContent =
+      "AI가 수정했습니다. 수정된 번역문을 다시 검증하고 있습니다…";
 
     await verifySeg(s);
 
-    statusBox.textContent = s.verdict === "ok"
-      ? "수정 및 재검증이 완료되었습니다."
-      : "수정 후 재검증이 완료되었습니다. 결과를 원문과 함께 확인해 주세요.";
+    statusBox.textContent =
+      s.verdict === "ok"
+        ? "수정 및 재검증이 완료되었습니다."
+        : "수정 후 재검증이 완료되었습니다. 결과를 원문과 함께 확인해 주세요.";
+
   } catch (e) {
     failSeg(s, e);
+
   } finally {
     setBusy(false);
   }
@@ -674,7 +887,10 @@ async function retranslateSeg(s) {
 
 /* 번역문 복사 */
 copyButton.addEventListener("click", async () => {
-  const translation = segs.map(s => s.t.value.trim()).filter(Boolean).join("\n\n");
+  const translation = segs
+    .map(s => s.t.value.trim())
+    .filter(Boolean)
+    .join("\n\n");
 
   if (!translation) {
     statusBox.textContent = "복사할 번역문이 없습니다.";
@@ -683,14 +899,20 @@ copyButton.addEventListener("click", async () => {
 
   try {
     await navigator.clipboard.writeText(translation);
-    statusBox.textContent = "수정된 번역문을 클립보드에 복사했습니다.";
+
+    statusBox.textContent =
+      "수정된 번역문을 클립보드에 복사했습니다.";
+
   } catch (error) {
     const tmp = el("textarea");
     tmp.value = translation;
+
     document.body.append(tmp);
     tmp.select();
+
     const ok = document.execCommand("copy");
     tmp.remove();
+
     statusBox.textContent = ok
       ? "번역문을 복사했습니다."
       : "복사에 실패했습니다. 번역문을 직접 선택해 복사해 주세요.";
@@ -700,34 +922,46 @@ copyButton.addEventListener("click", async () => {
 /* 입력 ① URL / DOI */
 $("url-btn").addEventListener("click", async () => {
   const box = $("url-status");
-  let u = $("url-input").value.trim().replace(/^doi:\s*/i, "");
+
+  let u = $("url-input").value.trim()
+    .replace(/^doi:\s*/i, "");
 
   if (!u) {
     box.textContent = "논문 URL 또는 DOI를 입력해 주세요.";
     return;
   }
 
-  if (/^10\.\d{4,9}\//.test(u)) u = "https://doi.org/" + u;
-  if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+  if (/^10\.\d{4,9}\//.test(u)) {
+    u = "https://doi.org/" + u;
+  }
+
+  if (!/^https?:\/\//i.test(u)) {
+    u = "https://" + u;
+  }
 
   setBusy(true);
   box.textContent = "페이지를 불러오는 중입니다…";
 
   try {
     const d = await api("/fetch-url", { url: u });
+
     box.textContent = "";
 
     loadSource(
       d.text,
       `URL에서 ${d.text.length.toLocaleString()}자를 가져왔습니다.` +
       (d.title ? `\n제목: ${d.title}` : "") +
-      (d.truncated
-        ? `\n주의: 원문이 ${Number(d.totalChars || d.text.length).toLocaleString()}자 이상으로 확인되어 앞부분 100,000자까지만 가져왔습니다.`
-        : "") +
+      (
+        d.truncated
+          ? `\n주의: 원문이 ${Number(d.totalChars || d.text.length).toLocaleString()}자 이상으로 확인되어 앞부분 100,000자까지만 가져왔습니다.`
+          : ""
+      ) +
       "\n메뉴·참고문헌 등 불필요한 부분이 섞였을 수 있습니다."
     );
+
   } catch (e) {
     box.textContent = e.message;
+
   } finally {
     setBusy(false);
   }
@@ -737,17 +971,22 @@ $("url-btn").addEventListener("click", async () => {
 function reflow(lines) {
   const ls = lines.map(l => l.trim()).filter(Boolean);
   const max = Math.max(0, ...ls.map(l => l.length));
+
   let out = "";
 
   ls.forEach((l, i) => {
     out += l;
+
     const next = ls[i + 1];
+
     if (next === undefined) return;
 
     if (/[a-z]-$/.test(l) && /^[a-z]/.test(next)) {
       out = out.slice(0, -1);
+
     } else if (/[.?!:]$/.test(l) && l.length < max * 0.7) {
       out += "\n\n";
+
     } else {
       out += " ";
     }
@@ -759,6 +998,7 @@ function reflow(lines) {
 $("pdf-input").addEventListener("change", async ev => {
   const file = ev.target.files[0];
   const box = $("pdf-status");
+
   if (!file) return;
 
   if (file.size > 40 * 1024 * 1024) {
@@ -770,7 +1010,9 @@ $("pdf-input").addEventListener("change", async ev => {
 
   try {
     box.textContent = "PDF를 읽는 중입니다…";
+
     await loadScript(PDFJS);
+
     pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
 
     const pdf = await pdfjsLib.getDocument({
@@ -780,9 +1022,13 @@ $("pdf-input").addEventListener("change", async ev => {
     const pages = [];
 
     for (let p = 1; p <= pdf.numPages; p++) {
-      box.textContent = `텍스트 추출 중… ${p} / ${pdf.numPages} 쪽`;
+      box.textContent =
+        `텍스트 추출 중… ${p} / ${pdf.numPages} 쪽`;
 
-      const content = await (await pdf.getPage(p)).getTextContent();
+      const content = await (
+        await pdf.getPage(p)
+      ).getTextContent();
+
       const lines = [];
       let cur = "";
       let lastY = null;
@@ -800,13 +1046,16 @@ $("pdf-input").addEventListener("change", async ev => {
       }
 
       if (cur) lines.push(cur);
+
       pages.push(reflow(lines));
     }
 
     const text = pages.join("\n\n").trim();
 
     if (text.length < 200) {
-      throw new Error("추출된 텍스트가 거의 없습니다. 스캔본 PDF로 보입니다. 페이지를 캡처해 '사진(OCR)' 탭에 올려 주세요.");
+      throw new Error(
+        "추출된 텍스트가 거의 없습니다. 스캔본 PDF로 보입니다. 페이지를 캡처해 '사진(OCR)' 탭에 올려 주세요."
+      );
     }
 
     box.textContent = "";
@@ -815,8 +1064,11 @@ $("pdf-input").addEventListener("change", async ev => {
       text,
       `PDF ${pdf.numPages}쪽에서 ${text.length.toLocaleString()}자를 추출했습니다.\n2단 편집, 머리글·쪽번호, 표·수식은 순서가 섞일 수 있습니다.`
     );
+
   } catch (e) {
-    box.textContent = "PDF를 처리하지 못했습니다.\n" + e.message;
+    box.textContent =
+      "PDF를 처리하지 못했습니다.\n" + e.message;
+
   } finally {
     ev.target.value = "";
     setBusy(false);
@@ -836,12 +1088,14 @@ function cleanOcr(t) {
 $("image-input").addEventListener("change", async ev => {
   const files = [...ev.target.files];
   const box = $("image-status");
+
   if (!files.length) return;
 
   setBusy(true);
 
   try {
     box.textContent = "인식 엔진을 불러오는 중입니다…";
+
     await loadScript(TESSERACT);
 
     const texts = [];
@@ -849,13 +1103,18 @@ $("image-input").addEventListener("change", async ev => {
     for (let i = 0; i < files.length; i++) {
       const tag = `사진 ${i + 1} / ${files.length}`;
 
-      const { data } = await Tesseract.recognize(files[i], "eng", {
-        logger: m => {
-          box.textContent = m.status === "recognizing text"
-            ? `${tag} 글자 인식 중… ${Math.round(m.progress * 100)}%`
-            : `${tag} 준비 중… (처음에는 언어 데이터를 내려받아 시간이 걸립니다)`;
+      const { data } = await Tesseract.recognize(
+        files[i],
+        "eng",
+        {
+          logger: m => {
+            box.textContent =
+              m.status === "recognizing text"
+                ? `${tag} 글자 인식 중… ${Math.round(m.progress * 100)}%`
+                : `${tag} 준비 중… (처음에는 언어 데이터를 내려받아 시간이 걸립니다)`;
+          }
         }
-      });
+      );
 
       texts.push(cleanOcr(data.text));
     }
@@ -863,7 +1122,9 @@ $("image-input").addEventListener("change", async ev => {
     const text = texts.join("\n\n").trim();
 
     if (text.length < 20) {
-      throw new Error("글자를 거의 인식하지 못했습니다. 더 선명하고 정면에서 찍은 사진을 사용해 주세요.");
+      throw new Error(
+        "글자를 거의 인식하지 못했습니다. 더 선명하고 정면에서 찍은 사진을 사용해 주세요."
+      );
     }
 
     box.textContent = "";
@@ -872,8 +1133,11 @@ $("image-input").addEventListener("change", async ev => {
       text,
       `사진 ${files.length}장에서 ${text.length.toLocaleString()}자를 인식했습니다.\nOCR은 오인식(예: l↔1, rn↔m)이 생길 수 있으니 원문을 꼭 확인해 주세요.`
     );
+
   } catch (e) {
-    box.textContent = "사진을 처리하지 못했습니다.\n" + e.message;
+    box.textContent =
+      "사진을 처리하지 못했습니다.\n" + e.message;
+
   } finally {
     ev.target.value = "";
     setBusy(false);
